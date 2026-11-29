@@ -1,5 +1,5 @@
 // Built by gen.py: the quiz data and the picker. Overall strength (rows led in the table) plus points from each answer.
-const BASE = {"five": 7, "openjibo": 2, "phoenix": 5};
+const BASE = {"five": 3.5, "openjibo": 1.0, "phoenix": 2.5};
 const SERVERS = {"five": {"name": "5x1", "logo": "5x1.svg", "site": "https://www.5x1.com/"}, "openjibo": {"name": "OpenJibo", "logo": "openjibo.svg", "site": "https://openjibo.com/"}, "phoenix": {"name": "Phoenix", "logo": "phoenix.svg", "site": "https://jibo.io/"}};
 const QUIZ = [
  {
@@ -69,7 +69,7 @@ const QUIZ = [
     "l": "Online is fine",
     "n": "As long as I can delete it.",
     "p": {
-     "phoenix": 2,
+     "phoenix": 1,
      "five": 1,
      "openjibo": 1
     },
@@ -185,10 +185,7 @@ const QUIZ = [
    {
     "l": "Not really",
     "n": "",
-    "p": {
-     "five": 1,
-     "openjibo": 1
-    },
+    "p": {},
     "f": {},
     "m": {}
    }
@@ -345,10 +342,178 @@ const QUIZ = [
    {
     "l": "Not much",
     "n": "",
+    "p": {},
+    "f": {},
+    "m": {}
+   }
+  ]
+ },
+ {
+  "q": "Do you want Jibo to play music?",
+  "o": [
+   {
+    "l": "Yes, lots",
+    "n": "Songs, my own music, using him as a speaker.",
+    "p": {
+     "five": 2
+    },
+    "f": {
+     "five": "Music player, your own music library and Bluetooth speaker mode."
+    },
+    "m": {
+     "phoenix": "Music only through JiboTube.",
+     "openjibo": "Music isn’t listed."
+    }
+   },
+   {
+    "l": "Now and then",
+    "n": "",
     "p": {
      "five": 1,
+     "phoenix": 1
+    },
+    "f": {},
+    "m": {
+     "openjibo": "Music isn’t listed."
+    }
+   },
+   {
+    "l": "Not really",
+    "n": "",
+    "p": {},
+    "f": {},
+    "m": {}
+   }
+  ]
+ },
+ {
+  "q": "Do you want a morning report (weather, news, commute, calendar)?",
+  "o": [
+   {
+    "l": "Yes, for each person",
+    "n": "",
+    "p": {
+     "five": 1,
+     "phoenix": 1
+    },
+    "f": {
+     "five": "Per-person reports; settings stay on the robot.",
+     "phoenix": "Per-person reports linked to each member’s account."
+    },
+    "m": {
+     "openjibo": "Personal reports are partial."
+    }
+   },
+   {
+    "l": "Not needed",
+    "n": "",
+    "p": {},
+    "f": {},
+    "m": {}
+   }
+  ]
+ },
+ {
+  "q": "Do you want a full backup of Jibo before anything changes?",
+  "o": [
+   {
+    "l": "Yes, in the same app",
+    "n": "One place for backup and setup.",
+    "p": {
+     "five": 2,
+     "phoenix": 1
+    },
+    "f": {
+     "five": "BEep backs up the whole robot before you start.",
+     "phoenix": "The toolkit saves his settings first and can back up full partitions."
+    },
+    "m": {
+     "openjibo": "Backups depend on the tools you use to mod him."
+    }
+   },
+   {
+    "l": "I’ll handle it myself",
+    "n": "",
+    "p": {
      "openjibo": 1
     },
+    "f": {},
+    "m": {}
+   }
+  ]
+ },
+ {
+  "q": "Who would you like running the service?",
+  "o": [
+   {
+    "l": "A team",
+    "n": "More than one person keeping it going.",
+    "p": {
+     "five": 2,
+     "openjibo": 1
+    },
+    "f": {
+     "five": "Run by a volunteer team."
+    },
+    "m": {
+     "phoenix": "Run by one person, with no uptime guarantee (per its terms)."
+    }
+   },
+   {
+    "l": "Me",
+    "n": "I’ll run my own.",
+    "p": {
+     "openjibo": 2
+    },
+    "f": {
+     "openjibo": "Made to be run by you."
+    },
+    "m": {
+     "five": "Self-hosting isn’t documented as an easy path yet."
+    }
+   },
+   {
+    "l": "I don’t mind",
+    "n": "",
+    "p": {},
+    "f": {},
+    "m": {}
+   }
+  ]
+ },
+ {
+  "q": "Where would you like to get help if you’re stuck?",
+  "o": [
+   {
+    "l": "A big community",
+    "n": "Discord, forum and a written guide.",
+    "p": {
+     "five": 2,
+     "openjibo": 1
+    },
+    "f": {
+     "five": "Jibo Revival Group Discord, forum and jibo.guide."
+    },
+    "m": {}
+   },
+   {
+    "l": "Help tickets",
+    "n": "A private ticket with the maintainer.",
+    "p": {
+     "phoenix": 2
+    },
+    "f": {
+     "phoenix": "Its own Discord with help tickets."
+    },
+    "m": {
+     "five": "No ticket system; help is in the community Discord and forum.",
+     "openjibo": "No ticket system; help is in the community and on GitHub."
+    }
+   },
+   {
+    "l": "I’ll figure it out",
+    "n": "",
+    "p": {},
     "f": {},
     "m": {}
    }
@@ -360,11 +525,7 @@ const QUIZ = [
    {
     "l": "English",
     "n": "",
-    "p": {
-     "five": 1,
-     "openjibo": 1,
-     "phoenix": 1
-    },
+    "p": {},
     "f": {},
     "m": {}
    },
@@ -431,6 +592,11 @@ const QUIZ = [
         <a class="visit-button" href="${s.site}" target="_blank" rel="noopener noreferrer">Visit ${esc(s.name)} <span aria-hidden="true">↗</span></a>
       </div>
       <div class="r-scores"><h3>How each server matched</h3>${ranked.map((k) => `<div class="r-score"><span>${esc(SERVERS[k].name)}</span><div class="q-bar ${k}"><span style="width:${max ? score[k] / max * 100 : 0}%"></span></div><em>${misses[k].length ? misses[k].length + ' thing' + (misses[k].length > 1 ? 's' : '') + ' that don’t fit' : 'nothing missing'}</em></div>`).join('')}</div>
+      <div class="r-others"><h3>Why not the others?</h3>${ranked.slice(1).map((k) => `<div class="r-other server ${k}">
+        <div class="server-identity"><img class="server-logo${k === 'openjibo' ? ' openjibo-logo' : ''}" src="./assets/${SERVERS[k].logo}" width="40" height="40" alt=""><span class="server-name">${esc(SERVERS[k].name)}</span></div>
+        <div class="r-cols"><div><h4><span aria-hidden="true">−</span> Doesn’t fit what you asked for</h4>${list(misses[k], 'r-miss', 'Nothing you asked for is missing; it just matched fewer of your answers overall.')}</div>
+        <div><h4><span aria-hidden="true">+</span> Still good at</h4>${list(fits[k], 'r-fit', 'None of your answers pointed here.')}</div></div>
+        <a class="visit-button" href="${SERVERS[k].site}" target="_blank" rel="noopener noreferrer">Visit ${esc(SERVERS[k].name)} <span aria-hidden="true">↗</span></a></div>`).join('')}</div>
       <div class="q-nav"><button type="button" class="q-restart">Start over</button><a class="cta small" href="#compare" data-go="compare">See the full table</a></div>`;
     quizEl.querySelector('.r-name').focus({ preventScroll: true });
   }

@@ -154,5 +154,17 @@ tbody tr:last-child td.server { border-radius: 0 0 16px 16px; padding-bottom: 22
 .r-score { display: grid; grid-template-columns: 90px 1fr 170px; align-items: center; gap: 12px; font-size: 13px; margin-top: 8px; }
 .r-score em { color: var(--muted); font-style: normal; font-size: 12px; }
 .q-bar.five > span { background: #29d780; } .q-bar.phoenix > span { background: linear-gradient(115deg, #ffb347, #ff5470); } .q-bar.openjibo > span { background: #ad4c2d; }
-@media (max-width: 700px) { .quiz { padding: 22px; } .r-cols { grid-template-columns: 1fr; } .r-score { grid-template-columns: 70px 1fr; } .r-score em { grid-column: 2; } .result { padding: 22px; } .r-name { font-size: 34px; } }
+@media (max-width: 700px) { .r-other { padding: 18px; } .quiz { padding: 22px; } .r-cols { grid-template-columns: 1fr; } .r-score { grid-template-columns: 70px 1fr; } .r-score em { grid-column: 2; } .result { padding: 22px; } .r-name { font-size: 34px; } }
 @media screen and (prefers-color-scheme: dark) { .quiz { border-color: var(--line); } .q-option { background: rgba(20,29,42,.7); } .cta { color: #10151d; } }
+.r-others { margin-top: 30px; }
+.r-others > h3 { margin: 0 0 14px; font-family: "Syne", "Segoe UI", sans-serif; font-size: 22px; letter-spacing: -.03em; }
+.r-other { padding: 24px; border-radius: 18px; background: var(--card-bg); color: var(--card-text); border: 1px solid var(--line); }
+.r-other + .r-other { margin-top: 14px; }
+.r-other .server-identity { display: flex; align-items: center; gap: 12px; }
+.r-other .server-logo { width: 40px; height: 40px; }
+.r-other .openjibo-logo { width: 32px; height: 32px; margin: 4px; }
+.r-other .server-name { font-size: 24px; }
+.r-other .r-cols { margin-top: 18px; padding-top: 18px; }
+.r-cols h4 { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; }
+.r-cols h4 span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: var(--brand-soft); color: var(--brand); }
+.r-other .visit-button { max-width: 240px; margin-top: 20px; }
