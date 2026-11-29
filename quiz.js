@@ -1,5 +1,5 @@
 // Built by gen.py: the quiz data and the picker. Overall strength (rows led in the table) plus points from each answer.
-const BASE = {"five": 3.5, "openjibo": 1.0, "phoenix": 2.5};
+const BASE = {"five": 1.75, "openjibo": 0.5, "phoenix": 1.25};
 const SERVERS = {"five": {"name": "5x1", "logo": "5x1.svg", "site": "https://www.5x1.com/"}, "openjibo": {"name": "OpenJibo", "logo": "openjibo.svg", "site": "https://openjibo.com/"}, "phoenix": {"name": "Phoenix", "logo": "phoenix.svg", "site": "https://jibo.io/"}};
 const QUIZ = [
  {
@@ -23,11 +23,7 @@ const QUIZ = [
    {
     "l": "That’s fine",
     "n": "An email and password is no problem.",
-    "p": {
-     "five": 1,
-     "openjibo": 1,
-     "phoenix": 1
-    },
+    "p": {},
     "f": {},
     "m": {}
    }
@@ -69,9 +65,7 @@ const QUIZ = [
     "l": "Online is fine",
     "n": "As long as I can delete it.",
     "p": {
-     "phoenix": 1,
-     "five": 1,
-     "openjibo": 1
+     "phoenix": 2
     },
     "f": {
      "phoenix": "Your data is in the console, where you can delete it."
@@ -115,11 +109,7 @@ const QUIZ = [
    {
     "l": "I don’t mind",
     "n": "",
-    "p": {
-     "five": 1,
-     "openjibo": 1,
-     "phoenix": 1
-    },
+    "p": {},
     "f": {},
     "m": {}
    }
@@ -147,7 +137,7 @@ const QUIZ = [
     "l": "Yes, with my own AI service",
     "n": "My own key or local model.",
     "p": {
-     "openjibo": 2,
+     "openjibo": 3,
      "five": 1,
      "phoenix": 1
     },
@@ -227,56 +217,35 @@ const QUIZ = [
   ]
  },
  {
-  "q": "What computer will you set Jibo up from?",
+  "q": "Is there a computer in your home that’s always on?",
   "o": [
    {
-    "l": "Windows",
-    "n": "",
+    "l": "Yes",
+    "n": "Like a home server or a PC that never sleeps.",
     "p": {
-     "five": 1,
+     "openjibo": 3,
      "phoenix": 1
-    },
-    "f": {},
-    "m": {
-     "openjibo": "The server needs a Linux PC."
-    }
-   },
-   {
-    "l": "Mac with Apple silicon",
-    "n": "M1 or newer.",
-    "p": {
-     "five": 2
     },
     "f": {
-     "five": "BEep runs on Apple silicon Macs."
+     "openjibo": "Runs on that computer, so everything stays in your house.",
+     "phoenix": "You could run your own copy on it."
     },
-    "m": {
-     "phoenix": "The toolkit’s Apple silicon support is experimental.",
-     "openjibo": "The server needs a Linux PC."
-    }
-   },
-   {
-    "l": "Mac with Intel",
-    "n": "",
-    "p": {
-     "five": 1,
-     "phoenix": 1
-    },
-    "f": {},
-    "m": {
-     "openjibo": "The server needs a Linux PC."
-    }
-   },
-   {
-    "l": "Linux",
-    "n": "",
-    "p": {
-     "five": 1,
-     "openjibo": 1,
-     "phoenix": 1
-    },
-    "f": {},
     "m": {}
+   },
+   {
+    "l": "No",
+    "n": "",
+    "p": {
+     "five": 1,
+     "phoenix": 1
+    },
+    "f": {
+     "five": "Nothing to run at home; 5x1 hosts it for you.",
+     "phoenix": "Nothing to run at home; Phoenix hosts it for you."
+    },
+    "m": {
+     "openjibo": "Needs a computer at home that stays on."
+    }
    }
   ]
  },
@@ -423,29 +392,27 @@ const QUIZ = [
   ]
  },
  {
-  "q": "Do you want a full backup of Jibo before anything changes?",
+  "q": "What if the server you pick shuts down one day?",
   "o": [
    {
-    "l": "Yes, in the same app",
-    "n": "One place for backup and setup.",
+    "l": "Jibo should keep working anyway",
+    "n": "Even if the people running it stop.",
     "p": {
-     "five": 2,
+     "openjibo": 3,
      "phoenix": 1
     },
     "f": {
-     "five": "BEep backs up the whole robot before you start.",
-     "phoenix": "The toolkit saves his settings first and can back up full partitions."
+     "openjibo": "It runs on your own computer, so it doesn’t depend on anyone else.",
+     "phoenix": "It’s open source, and you can run your own copy."
     },
     "m": {
-     "openjibo": "Backups depend on the tools you use to mod him."
+     "five": "Jibo depends on 5x1’s hosted servers; running your own copy isn’t easy yet."
     }
    },
    {
-    "l": "I’ll handle it myself",
+    "l": "I’d switch to another server",
     "n": "",
-    "p": {
-     "openjibo": 1
-    },
+    "p": {},
     "f": {},
     "m": {}
    }
@@ -472,7 +439,7 @@ const QUIZ = [
     "l": "Me",
     "n": "I’ll run my own.",
     "p": {
-     "openjibo": 2
+     "openjibo": 3
     },
     "f": {
      "openjibo": "Made to be run by you."
