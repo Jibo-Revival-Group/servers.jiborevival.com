@@ -1,0 +1,450 @@
+// Built by gen.py: the quiz data and the picker. Overall strength (rows led in the table) plus points from each answer.
+const BASE = {"five": 7, "openjibo": 2, "phoenix": 5};
+const SERVERS = {"five": {"name": "5x1", "logo": "5x1.svg", "site": "https://www.5x1.com/"}, "openjibo": {"name": "OpenJibo", "logo": "openjibo.svg", "site": "https://openjibo.com/"}, "phoenix": {"name": "Phoenix", "logo": "phoenix.svg", "site": "https://jibo.io/"}};
+const QUIZ = [
+ {
+  "q": "Are you OK with making an account?",
+  "o": [
+   {
+    "l": "I’d rather not",
+    "n": "No sign-up, no password.",
+    "p": {
+     "five": 2,
+     "openjibo": 2
+    },
+    "f": {
+     "five": "No account needed.",
+     "openjibo": "No account when you host it yourself."
+    },
+    "m": {
+     "phoenix": "Needs a free jibo.io account."
+    }
+   },
+   {
+    "l": "That’s fine",
+    "n": "An email and password is no problem.",
+    "p": {
+     "five": 1,
+     "openjibo": 1,
+     "phoenix": 1
+    },
+    "f": {},
+    "m": {}
+   }
+  ]
+ },
+ {
+  "q": "Where should your family’s photos and info live?",
+  "o": [
+   {
+    "l": "On Jibo himself",
+    "n": "Kept in the house, on the robot.",
+    "p": {
+     "five": 3,
+     "openjibo": 1
+    },
+    "f": {
+     "five": "People, photos and settings stay on the robot."
+    },
+    "m": {
+     "phoenix": "Stores photos, recordings and messages on its server."
+    }
+   },
+   {
+    "l": "On a server I run",
+    "n": "My own computer at home.",
+    "p": {
+     "openjibo": 3,
+     "five": 1,
+     "phoenix": 1
+    },
+    "f": {
+     "openjibo": "Everything stays on your own computer."
+    },
+    "m": {
+     "five": "Hosted by 5x1; running your own isn’t an easy path yet."
+    }
+   },
+   {
+    "l": "Online is fine",
+    "n": "As long as I can delete it.",
+    "p": {
+     "phoenix": 2,
+     "five": 1,
+     "openjibo": 1
+    },
+    "f": {
+     "phoenix": "Your data is in the console, where you can delete it."
+    },
+    "m": {}
+   }
+  ]
+ },
+ {
+  "q": "How close to the original 2017 Jibo should he be?",
+  "o": [
+   {
+    "l": "Exactly like he was",
+    "n": "His original answers, word for word.",
+    "p": {
+     "phoenix": 2,
+     "openjibo": 1
+    },
+    "f": {
+     "phoenix": "Reimplements all of his original chitchat and reports."
+    },
+    "m": {
+     "five": "Rewritten: about 81% of his original chitchat answers so far.",
+     "openjibo": "Original answers are still being restored."
+    }
+   },
+   {
+    "l": "The original, plus new tricks",
+    "n": "New skills, looks and features.",
+    "p": {
+     "five": 3,
+     "phoenix": 1
+    },
+    "f": {
+     "five": "Adds new skills, themes and features on top of his personality."
+    },
+    "m": {
+     "openjibo": "Fewer extras so far."
+    }
+   },
+   {
+    "l": "I don’t mind",
+    "n": "",
+    "p": {
+     "five": 1,
+     "openjibo": 1,
+     "phoenix": 1
+    },
+    "f": {},
+    "m": {}
+   }
+  ]
+ },
+ {
+  "q": "Do you want to chat with Jibo using AI?",
+  "o": [
+   {
+    "l": "Yes, free and ready to go",
+    "n": "Nothing to set up.",
+    "p": {
+     "five": 2,
+     "phoenix": 2
+    },
+    "f": {
+     "five": "Free hosted AI chat (fair-use limit of 50 requests per 30 minutes).",
+     "phoenix": "Free AI chat built into conversation."
+    },
+    "m": {
+     "openjibo": "No hosted AI; you bring your own provider."
+    }
+   },
+   {
+    "l": "Yes, with my own AI service",
+    "n": "My own key or local model.",
+    "p": {
+     "openjibo": 2,
+     "five": 1,
+     "phoenix": 1
+    },
+    "f": {
+     "openjibo": "Connects to your own AI provider."
+    },
+    "m": {}
+   },
+   {
+    "l": "No thanks",
+    "n": "",
+    "p": {},
+    "f": {},
+    "m": {}
+   }
+  ]
+ },
+ {
+  "q": "Do you want household messages, or to manage Jibo when you’re away?",
+  "o": [
+   {
+    "l": "Yes",
+    "n": "Leave messages for family, check in from anywhere.",
+    "p": {
+     "phoenix": 3
+    },
+    "f": {
+     "phoenix": "Household messages and a console that works from anywhere."
+    },
+    "m": {
+     "five": "No household messages, and BEacon only works on your home network.",
+     "openjibo": "Household features are partial."
+    }
+   },
+   {
+    "l": "Not really",
+    "n": "",
+    "p": {
+     "five": 1,
+     "openjibo": 1
+    },
+    "f": {},
+    "m": {}
+   }
+  ]
+ },
+ {
+  "q": "How do you feel about terminals and running servers?",
+  "o": [
+   {
+    "l": "I just want an app",
+    "n": "Click buttons, follow steps.",
+    "p": {
+     "five": 2,
+     "phoenix": 2
+    },
+    "f": {
+     "five": "The BEep app does every step.",
+     "phoenix": "Flash an image, then scan a QR code."
+    },
+    "m": {
+     "openjibo": "Needs Linux, Docker and a terminal, and has no public hosted service yet."
+    }
+   },
+   {
+    "l": "I want to host it myself",
+    "n": "Docker and a terminal are fine.",
+    "p": {
+     "openjibo": 3,
+     "phoenix": 1
+    },
+    "f": {
+     "openjibo": "Built to be self-hosted, with a step-by-step guide.",
+     "phoenix": "Open source; you can run your own."
+    },
+    "m": {
+     "five": "Self-hosting isn’t documented as an easy path yet."
+    }
+   }
+  ]
+ },
+ {
+  "q": "What computer will you set Jibo up from?",
+  "o": [
+   {
+    "l": "Windows",
+    "n": "",
+    "p": {
+     "five": 1,
+     "phoenix": 1
+    },
+    "f": {},
+    "m": {
+     "openjibo": "The server needs a Linux PC."
+    }
+   },
+   {
+    "l": "Mac with Apple silicon",
+    "n": "M1 or newer.",
+    "p": {
+     "five": 2
+    },
+    "f": {
+     "five": "BEep runs on Apple silicon Macs."
+    },
+    "m": {
+     "phoenix": "The toolkit’s Apple silicon support is experimental.",
+     "openjibo": "The server needs a Linux PC."
+    }
+   },
+   {
+    "l": "Mac with Intel",
+    "n": "",
+    "p": {
+     "five": 1,
+     "phoenix": 1
+    },
+    "f": {},
+    "m": {
+     "openjibo": "The server needs a Linux PC."
+    }
+   },
+   {
+    "l": "Linux",
+    "n": "",
+    "p": {
+     "five": 1,
+     "openjibo": 1,
+     "phoenix": 1
+    },
+    "f": {},
+    "m": {}
+   }
+  ]
+ },
+ {
+  "q": "Do you want to add new skills and themes, or make your own?",
+  "o": [
+   {
+    "l": "Install what others made",
+    "n": "Browse a store and add things.",
+    "p": {
+     "five": 3,
+     "phoenix": 1
+    },
+    "f": {
+     "five": "Store with skills and themes from community developers."
+    },
+    "m": {
+     "phoenix": "Community skills can’t be published to its store yet.",
+     "openjibo": "No store yet."
+    }
+   },
+   {
+    "l": "Make my own",
+    "n": "Build skills or themes.",
+    "p": {
+     "five": 2,
+     "phoenix": 2
+    },
+    "f": {
+     "five": "Full developer docs at docs.5x1.com.",
+     "phoenix": "Full developer hub with publishing guides."
+    },
+    "m": {
+     "openjibo": "No store to publish to yet."
+    }
+   },
+   {
+    "l": "Not really",
+    "n": "",
+    "p": {},
+    "f": {},
+    "m": {}
+   }
+  ]
+ },
+ {
+  "q": "How much do you care about signed, secured updates?",
+  "o": [
+   {
+    "l": "A lot",
+    "n": "Updates should be signed and checked.",
+    "p": {
+     "phoenix": 3
+    },
+    "f": {
+     "phoenix": "Signed updates with rollback protection."
+    },
+    "m": {
+     "five": "Updates come over plain HTTP and aren’t signed yet.",
+     "openjibo": "Updates are still planned."
+    }
+   },
+   {
+    "l": "Not much",
+    "n": "",
+    "p": {
+     "five": 1,
+     "openjibo": 1
+    },
+    "f": {},
+    "m": {}
+   }
+  ]
+ },
+ {
+  "q": "What language should Jibo speak?",
+  "o": [
+   {
+    "l": "English",
+    "n": "",
+    "p": {
+     "five": 1,
+     "openjibo": 1,
+     "phoenix": 1
+    },
+    "f": {},
+    "m": {}
+   },
+   {
+    "l": "Spanish or Romanian",
+    "n": "He still listens in English.",
+    "p": {
+     "five": 3
+    },
+    "f": {
+     "five": "Speaks Spanish and Romanian."
+    },
+    "m": {
+     "phoenix": "English only.",
+     "openjibo": "English only."
+    }
+   }
+  ]
+ }
+];
+// Server picker: one question at a time, then the best match in its own branding with what fits and what doesn't.
+(() => {
+  const keys = Object.keys(SERVERS);
+  const quizEl = document.getElementById('quiz'), compareEl = document.getElementById('compare');
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  let answers = [];
+
+  function show(view) {  // view: '' (start), 'quiz', 'compare'
+    quizEl.hidden = view !== 'quiz';
+    compareEl.hidden = view !== 'compare';
+    if (view === 'quiz') { if (answers.length === QUIZ.length) result(); else question(); }
+    if (view) (view === 'quiz' ? quizEl : compareEl).scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function question() {
+    const i = answers.length, q = QUIZ[i];
+    quizEl.innerHTML = `<div class="q-top"><span class="q-count">Question ${i + 1} of ${QUIZ.length}</span>
+      <div class="q-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${QUIZ.length}" aria-valuenow="${i}"><span style="width:${i / QUIZ.length * 100}%"></span></div></div>
+      <h2 class="q-title" tabindex="-1">${esc(q.q)}</h2>
+      <div class="q-options">${q.o.map((o, n) => `<button type="button" class="q-option" data-n="${n}"><strong>${esc(o.l)}</strong>${o.n ? `<span>${esc(o.n)}</span>` : ''}</button>`).join('')}</div>
+      <div class="q-nav">${i ? '<button type="button" class="q-back">← Back</button>' : '<span></span>'}<a href="#compare" data-go="compare">Skip to the full table</a></div>`;
+    quizEl.querySelector('.q-title').focus({ preventScroll: true });
+  }
+
+  function result() {
+    const score = Object.fromEntries(keys.map((k) => [k, BASE[k] || 0]));  // overall strength, then your answers
+    const fits = Object.fromEntries(keys.map((k) => [k, []])), misses = Object.fromEntries(keys.map((k) => [k, []]));
+    answers.forEach((n, i) => {
+      const o = QUIZ[i].o[n];
+      keys.forEach((k) => { score[k] += o.p[k] || 0; if (o.f[k]) fits[k].push(o.f[k]); if (o.m[k]) misses[k].push(o.m[k]); });
+    });
+    const max = Math.max(...keys.map((k) => score[k]));
+    // Ties go to the server with fewer things that don't fit you, then the one ahead on more rows overall.
+    const ranked = keys.slice().sort((a, b) => score[b] - score[a] || misses[a].length - misses[b].length || (BASE[b] || 0) - (BASE[a] || 0));
+    const best = ranked[0], s = SERVERS[best];
+    const list = (items, cls, empty) => items.length ? `<ul class="${cls}">${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : `<p class="r-empty">${empty}</p>`;
+    quizEl.innerHTML = `<div class="result server ${best}">
+        <p class="r-eyebrow">Your best overall match</p>
+        <div class="server-identity"><img class="server-logo${best === 'openjibo' ? ' openjibo-logo' : ''}" src="./assets/${s.logo}" width="64" height="64" alt=""><h2 class="r-name" tabindex="-1">${esc(s.name)}</h2></div>
+        <div class="r-cols">
+          <div><h3><span aria-hidden="true">+</span> Why it fits you</h3>${list(fits[best], 'r-fit', 'It does what you asked for, with no strong pull either way.')}</div>
+          <div><h3><span aria-hidden="true">−</span> What doesn’t quite fit</h3>${list(misses[best], 'r-miss', 'Nothing you asked for is missing.')}</div>
+        </div>
+        <a class="visit-button" href="${s.site}" target="_blank" rel="noopener noreferrer">Visit ${esc(s.name)} <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="r-scores"><h3>How each server matched</h3>${ranked.map((k) => `<div class="r-score"><span>${esc(SERVERS[k].name)}</span><div class="q-bar ${k}"><span style="width:${max ? score[k] / max * 100 : 0}%"></span></div><em>${misses[k].length ? misses[k].length + ' thing' + (misses[k].length > 1 ? 's' : '') + ' that don’t fit' : 'nothing missing'}</em></div>`).join('')}</div>
+      <div class="q-nav"><button type="button" class="q-restart">Start over</button><a class="cta small" href="#compare" data-go="compare">See the full table</a></div>`;
+    quizEl.querySelector('.r-name').focus({ preventScroll: true });
+  }
+
+  quizEl.addEventListener('click', (e) => {
+    const opt = e.target.closest('.q-option');
+    if (opt) { answers.push(+opt.dataset.n); answers.length === QUIZ.length ? result() : question(); return; }
+    if (e.target.closest('.q-back')) { answers.pop(); question(); }
+    if (e.target.closest('.q-restart')) { answers = []; question(); }
+  });
+  document.addEventListener('click', (e) => {
+    const go = e.target.closest('[data-go]');
+    if (go) { e.preventDefault(); history.replaceState(null, '', '#' + go.dataset.go); show(go.dataset.go); }
+  });
+  const start = location.hash.slice(1);
+  show(start === 'quiz' || start === 'compare' ? start : '');
+})();
