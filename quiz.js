@@ -166,20 +166,20 @@ const QUIZ = [
   ]
  },
  {
-  "q": "Do you want household messages, or to manage Jibo when you’re away?",
+  "q": "Do you want to leave messages for your family through Jibo?",
   "o": [
    {
     "l": "Yes",
-    "n": "Leave messages for family, check in from anywhere.",
+    "n": "“Tell Mom dinner’s at six.”",
     "p": {
      "phoenix": 3
     },
     "f": {
-     "phoenix": "Household messages and a console that works from anywhere."
+     "phoenix": "Family members can leave each other messages."
     },
     "m": {
-     "five": "No household messages, and BEacon only works on your home network.",
-     "openjibo": "Household features are partial."
+     "five": "No messages between family members.",
+     "openjibo": "Family features are only partly done."
     }
    },
    {
@@ -192,36 +192,36 @@ const QUIZ = [
   ]
  },
  {
-  "q": "How do you feel about terminals and running servers?",
+  "q": "How would you like to get Jibo going?",
   "o": [
    {
-    "l": "I just want an app",
-    "n": "Click buttons, follow steps.",
+    "l": "Follow simple steps in an app",
+    "n": "Click buttons and follow along.",
     "p": {
      "five": 2,
      "phoenix": 2
     },
     "f": {
-     "five": "The BEep app does every step.",
-     "phoenix": "Flash an image, then scan a QR code."
+     "five": "The BEep app walks you through every step.",
+     "phoenix": "A setup tool, then scan a QR code."
     },
     "m": {
-     "openjibo": "Needs Linux, Docker and a terminal, and has no public hosted service yet."
+     "openjibo": "You run it on your own computer by typing commands, and there’s no ready-to-use version yet."
     }
    },
    {
-    "l": "I want to host it myself",
-    "n": "Docker and a terminal are fine.",
+    "l": "Run it on my own computer",
+    "n": "I’m comfortable with tech.",
     "p": {
      "openjibo": 3,
      "phoenix": 1
     },
     "f": {
-     "openjibo": "Built to be self-hosted, with a step-by-step guide.",
-     "phoenix": "Open source; you can run your own."
+     "openjibo": "Made to run on your own computer, with a step-by-step guide.",
+     "phoenix": "You can also run your own copy."
     },
     "m": {
-     "five": "Self-hosting isn’t documented as an easy path yet."
+     "five": "Running your own copy of 5x1 isn’t an easy path yet."
     }
    }
   ]
@@ -323,24 +323,33 @@ const QUIZ = [
   ]
  },
  {
-  "q": "How much do you care about signed, secured updates?",
+  "q": "Do you want to check on Jibo from your phone when you’re out?",
   "o": [
    {
-    "l": "A lot",
-    "n": "Updates should be signed and checked.",
+    "l": "Yes, from anywhere",
+    "n": "At work, on a trip.",
     "p": {
      "phoenix": 3
     },
     "f": {
-     "phoenix": "Signed updates with rollback protection."
+     "phoenix": "Its website works from anywhere."
     },
     "m": {
-     "five": "Updates come over plain HTTP and aren’t signed yet.",
-     "openjibo": "Updates are still planned."
+     "five": "The 5x1 control panel and phone app only work on your home Wi-Fi.",
+     "openjibo": "Depends on how you set it up."
     }
    },
    {
-    "l": "Not much",
+    "l": "At home is enough",
+    "n": "",
+    "p": {},
+    "f": {
+     "five": "Control panel in your browser, plus a phone app for Android and iPhone."
+    },
+    "m": {}
+   },
+   {
+    "l": "I don’t need that",
     "n": "",
     "p": {},
     "f": {},
