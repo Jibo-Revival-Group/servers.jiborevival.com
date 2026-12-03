@@ -1,5 +1,5 @@
 // Built by gen.py: the quiz data and the picker. Overall strength (rows led in the table) plus points from each answer.
-const BASE = {"five": 1.75, "openjibo": 0.5, "phoenix": 1.25};
+const BASE = {"five": 2.0, "openjibo": 0.75, "phoenix": 1.25};
 const SERVERS = {"five": {"name": "5x1", "logo": "5x1.svg", "site": "https://www.5x1.com/"}, "openjibo": {"name": "OpenJibo", "logo": "openjibo.svg", "site": "https://openjibo.com/"}, "phoenix": {"name": "Phoenix", "logo": "phoenix.svg", "site": "https://jibo.io/"}};
 const QUIZ = [
  {
@@ -93,21 +93,34 @@ const QUIZ = [
     }
    },
    {
-    "l": "The original, plus new tricks",
-    "n": "New skills, looks and features.",
+    "l": "I don’t mind",
+    "n": "",
+    "p": {},
+    "f": {},
+    "m": {}
+   }
+  ]
+ },
+ {
+  "q": "Do you want Jibo to keep getting new features?",
+  "o": [
+   {
+    "l": "Yes, that’s a big part of it",
+    "n": "New things to try, not just the old ones.",
     "p": {
-     "five": 3,
-     "phoenix": 1
+     "five": 2,
+     "openjibo": 2
     },
     "f": {
-     "five": "Adds new skills, themes and features on top of his personality."
+     "five": "Adding new skills, themes and features is one of its main goals.",
+     "openjibo": "Its roadmap adds new abilities once the original is restored."
     },
     "m": {
-     "openjibo": "Fewer extras so far."
+     "phoenix": "Its focus is matching the original Jibo; extras come alongside rather than as the goal."
     }
    },
    {
-    "l": "I don’t mind",
+    "l": "Not really",
     "n": "",
     "p": {},
     "f": {},
