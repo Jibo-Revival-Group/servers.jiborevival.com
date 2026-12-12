@@ -88,7 +88,7 @@ const QUIZ = [
      "phoenix": "Reimplements all of his original chitchat and reports."
     },
     "m": {
-     "five": "Rewritten: answers like the original in 99.0% of the original server’s own chitchat tests.",
+     "five": "Rewritten: answers like the original in 99.4% of the original server’s own chitchat tests.",
      "openjibo": "Original answers are still being restored."
     }
    },
