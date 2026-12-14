@@ -538,16 +538,9 @@ const QUIZ = [
 // Server picker: one question at a time, then the best match in its own branding with what fits and what doesn't.
 (() => {
   const keys = Object.keys(SERVERS);
-  const quizEl = document.getElementById('quiz'), compareEl = document.getElementById('compare');
+  const quizEl = document.getElementById('quiz');
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   let answers = [];
-
-  function show(view) {  // view: '' (start), 'quiz', 'compare'
-    quizEl.hidden = view !== 'quiz';
-    compareEl.hidden = view !== 'compare';
-    if (view === 'quiz') { if (answers.length === QUIZ.length) result(); else question(); }
-    if (view) (view === 'quiz' ? quizEl : compareEl).scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
 
   function question() {
     const i = answers.length, q = QUIZ[i];
@@ -555,7 +548,7 @@ const QUIZ = [
       <div class="q-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${QUIZ.length}" aria-valuenow="${i}"><span style="width:${i / QUIZ.length * 100}%"></span></div></div>
       <h2 class="q-title" tabindex="-1">${esc(q.q)}</h2>
       <div class="q-options">${q.o.map((o, n) => `<button type="button" class="q-option" data-n="${n}"><strong>${esc(o.l)}</strong>${o.n ? `<span>${esc(o.n)}</span>` : ''}</button>`).join('')}</div>
-      <div class="q-nav">${i ? '<button type="button" class="q-back">← Back</button>' : '<span></span>'}<a href="#compare" data-go="compare">Skip to the full table</a></div>`;
+      <div class="q-nav">${i ? '<button type="button" class="q-back">← Back</button>' : '<span></span>'}<a href="./index.html#compare">Skip to the full table</a></div>`;
     quizEl.querySelector('.q-title').focus({ preventScroll: true });
   }
 
@@ -586,7 +579,7 @@ const QUIZ = [
         <div class="r-cols"><div><h4><span aria-hidden="true">−</span> Doesn’t fit what you asked for</h4>${list(misses[k], 'r-miss', 'Nothing you asked for is missing; it just matched fewer of your answers overall.')}</div>
         <div><h4><span aria-hidden="true">+</span> Still good at</h4>${list(fits[k], 'r-fit', 'None of your answers pointed here.')}</div></div>
         <a class="visit-button" href="${SERVERS[k].site}" target="_blank" rel="noopener noreferrer">Visit ${esc(SERVERS[k].name)} <span aria-hidden="true">↗</span></a></div>`).join('')}</div>
-      <div class="q-nav"><button type="button" class="q-restart">Start over</button><a class="cta small" href="#compare" data-go="compare">See the full table</a></div>`;
+      <div class="q-nav"><button type="button" class="q-restart">Start over</button><a class="cta small" href="./index.html#compare">See the full table</a></div>`;
     quizEl.querySelector('.r-name').focus({ preventScroll: true });
   }
 
@@ -596,10 +589,5 @@ const QUIZ = [
     if (e.target.closest('.q-back')) { answers.pop(); question(); }
     if (e.target.closest('.q-restart')) { answers = []; question(); }
   });
-  document.addEventListener('click', (e) => {
-    const go = e.target.closest('[data-go]');
-    if (go) { e.preventDefault(); history.replaceState(null, '', '#' + go.dataset.go); show(go.dataset.go); }
-  });
-  const start = location.hash.slice(1);
-  show(start === 'quiz' || start === 'compare' ? start : '');
+  question();
 })();
