@@ -314,10 +314,10 @@ const QUIZ = [
      "phoenix": 3
     },
     "f": {
-     "phoenix": "Its website works from anywhere."
+     "phoenix": "Its website works from anywhere.",
+     "five": "Reach BEacon from anywhere with Tailscale."
     },
     "m": {
-     "five": "The 5x1 control panel and phone app only work on your home Wi-Fi.",
      "openjibo": "Depends on how you set it up."
     }
    },
