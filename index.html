@@ -26,7 +26,7 @@
       </section>
 
       <section class="comparison" id="compare" aria-labelledby="comparison-title" tabindex="-1">
-        <div class="comparison-heading"><h2 id="comparison-title">Compare the servers</h2><span>5x1 and OpenJibo checked 30 December 2026; Phoenix checked 13 December 2026</span></div>
+        <div class="comparison-heading"><h2 id="comparison-title">Compare the servers</h2><span>Checked 31 December 2026</span></div>
         <div class="table-wrap">
           <table>
             <caption class="sr-only">Jibo servers compared, one column per server</caption>
@@ -40,6 +40,7 @@
 <tr><th scope="row"><span class="row-label">Faithful to the original Jibo</span><span class="row-hint">Original responses and skills</span></th><td class="server five">Rewritten server; answers like the original in 9,967 of 10,028 phrases from the original server’s own chitchat test suite (99.4%, tested Dec 12 2026), plus new features.</td><td class="server openjibo">Restoring original responses step by step.</td><td class="server phoenix"><span class="lead">Leads</span>Reimplements all 4,424 original chitchat and 82 report exchanges, with his original skills.</td></tr>
 <tr><th scope="row"><span class="row-label">New features</span><span class="row-hint">Is adding new things a goal?</span></th><td class="server five"><span class="lead">Leads</span>Yes, a main goal: new skills, themes, games, Agent Mode and more.</td><td class="server openjibo"><span class="lead">Leads</span>Yes, on its roadmap once the original is restored: a smarter brain, helper agents, household tools.</td><td class="server phoenix">Its focus is matching the original Jibo cloud; some extras (AI chat, news briefings) come alongside.</td></tr>
 <tr><th scope="row"><span class="row-label">Where your data lives</span><span class="row-hint">People, photos, settings</span></th><td class="server five"><span class="lead">Leads</span>On the robot. Requests are processed by 5x1 to answer them, or on Jibo himself in Local mode.</td><td class="server openjibo"><span class="lead">Leads</span>On your own computer when self-hosted.</td><td class="server phoenix">On the Phoenix server: recordings, photos and messages. Not sold; deletable from the console.</td></tr>
+<tr><th scope="row"><span class="row-label">Local processing</span><span class="row-hint">Works with no cloud server, on its main setup</span></th><td class="server five">Yes. The main setup uses the 5x1 cloud, and turning on Local mode does the work on Jibo himself instead. It is less capable and less accurate than the cloud.</td><td class="server openjibo">Yes. Self-hosting is the main setup, so your own computer does the work, including speech recognition.</td><td class="server phoenix">No. The main setup uses the hosted jibo.io server. You can run your own instead.</td></tr>
 <tr><th scope="row"><span class="row-label">Household features</span><span class="row-hint">People, photos, messages</span></th><td class="server five">Household controlled through BEacon: people and photos, kept on the robot. No household messages.</td><td class="server openjibo">Household (loop) sync through its portal; partial.</td><td class="server phoenix"><span class="lead">Leads</span>Full household console: people, photos, personal reports and messages.</td></tr>
 <tr><th scope="row"><span class="row-label">Personal reports</span><span class="row-hint">Weather, news, commute, calendar</span></th><td class="server five">Per-person reports with weather, news topics, commute and calendar; settings stay on the robot.</td><td class="server openjibo">Partial.</td><td class="server phoenix">Per-person reports linked to each household member’s account.</td></tr>
 <tr><th scope="row"><span class="row-label">Away from home</span><span class="row-hint">Managing Jibo from elsewhere</span></th><td class="server five">BEacon and BEep work on your home network, and Tailscale support lets you reach BEacon from anywhere.</td><td class="server openjibo">Depends on how you host it.</td><td class="server phoenix"><span class="lead">Leads</span>The web console works from anywhere.</td></tr>
@@ -55,14 +56,26 @@
 <tr><th scope="row"><span class="row-label">Help and community</span><span class="row-hint">Where to ask</span></th><td class="server five">Jibo Revival Group Discord and forum, and jibo.guide.</td><td class="server openjibo">Jibo Revival Group and GitHub.</td><td class="server phoenix">Its own Discord with a help-ticket system.</td></tr>
 <tr><th scope="row"><span class="row-label">Who runs it</span><span class="row-hint">Operator</span></th><td class="server five">A volunteer team in the Jibo Revival Group community.</td><td class="server openjibo">Open-source project; the managed cloud is run by Transcendent Software LLC.</td><td class="server phoenix">One person, at their own expense, with no uptime guarantee (per its terms).</td></tr>
 <tr><th scope="row"><span class="row-label">Open source</span><span class="row-hint">Can you read the code</span></th><td class="server five">Yes.</td><td class="server openjibo">Yes.</td><td class="server phoenix">Yes.</td></tr>
+<tr><th scope="row"><span class="row-label">Last Git commit</span><span class="row-hint">Newest change to the main public code</span></th><td class="server five"><a class="commit" style="text-decoration:underline" data-repos="Jibo-Revival-Group/BEaker Jibo-Revival-Group/BEam Jibo-Revival-Group/BEnch Jibo-Revival-Group/BEefy Jibo-Revival-Group/BEetle" href="https://github.com/Jibo-Revival-Group/BEaker/commits">30 December 2026</a></td><td class="server openjibo"><a class="commit" style="text-decoration:underline" data-repos="transcendentsoftware-jd/JiboExperiments Jibo-Revival-Group/JiboExperiments" href="https://github.com/transcendentsoftware-jd/JiboExperiments/commits">29 December 2026</a></td><td class="server phoenix"><a class="commit" style="text-decoration:underline" data-repos="Paskooter/phoenix Paskooter/jibo-platform Paskooter/phoenix-home-assistant" href="https://github.com/Paskooter/phoenix/commits">14 November 2026</a></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="method">“Leads” marks the server that is clearly ahead on a row; rows without one are a matter of taste. Facts come from each project’s own website, terms and source code, checked on 31 December 2026. This guide is kept by Jibo Revival Group volunteers, some of whom also work on 5x1, and some may have also worked on Phoenix. Something out of date? Tell us in the <a href="https://discord.gg/CBVJzkRGwN">Jibo Revival Group Discord</a>.</p>
+        <p class="method">“Leads” marks the server that is clearly ahead on a row; rows without one are a matter of taste. Facts come from each project’s own website, terms and source code, checked on 31 December 2026. Commit dates load live from GitHub. This guide is kept by Jibo Revival Group volunteers, some of whom also work on 5x1, and some may have also worked on Phoenix. Something out of date? Tell us in the <a href="https://discord.gg/CBVJzkRGwN">Jibo Revival Group Discord</a>.</p>
         <p class="back"><a class="cta ghost small" href="./quiz.html">Take the quiz</a></p>
       </section>
     </main>
-    <footer class="footer"><span>Jibo Revival Group</span><span>Server guide · updated 27 December 2026</span></footer>
+    <footer class="footer"><span>Jibo Revival Group</span><span>Server guide · updated 31 December 2026</span></footer>
   </div>
+  <script>
+    // Newest commit on each project's default branches; the dates in the page stay if GitHub doesn't answer.
+    document.querySelectorAll('.commit').forEach(async link => {
+      const lists = await Promise.all(link.dataset.repos.split(' ').map(repo =>
+        fetch(`https://api.github.com/repos/${repo}/commits?per_page=1`).then(r => r.ok ? r.json() : []).catch(() => [])));
+      const newest = lists.flat().sort((a, b) => b.commit.committer.date.localeCompare(a.commit.committer.date))[0];
+      if (!newest) return;
+      link.textContent = new Date(newest.commit.committer.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+      link.href = newest.html_url;
+    });
+  </script>
 </body>
 </html>
