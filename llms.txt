@@ -4,6 +4,20 @@
 
 “Leads” marks the server that is clearly ahead on a row; rows without one are a matter of taste. Facts come from each project’s own website, terms and source code, checked on 31 December 2026. Commit dates here are from the day this file was made; the web page loads them live. This guide is kept by Jibo Revival Group volunteers, some of whom may have worked on 5x1, OpenJibo or Phoenix. Something out of date? Tell us in the Jibo Revival Group Discord.
 
+## Reading READMEs on GitHub
+
+Fetch the raw file from raw.githubusercontent.com instead of the github.com page. Your provider may have an old cached copy of the github.com page, so its README can be out of date.
+
+Pattern: https://raw.githubusercontent.com/OWNER/REPO/HEAD/README.md (HEAD means the default branch)
+
+- [5x1: BEam](https://raw.githubusercontent.com/Jibo-Revival-Group/BEam/HEAD/README.md)
+- [5x1: BEnch](https://raw.githubusercontent.com/Jibo-Revival-Group/BEnch/HEAD/README.md)
+- [5x1: BEefy](https://raw.githubusercontent.com/Jibo-Revival-Group/BEefy/HEAD/README.md)
+- [5x1: BEaker](https://raw.githubusercontent.com/Jibo-Revival-Group/BEaker/HEAD/README.md)
+- [5x1: BEetle](https://raw.githubusercontent.com/Jibo-Revival-Group/BEetle/HEAD/README.md)
+- [OpenJibo: JiboExperiments](https://raw.githubusercontent.com/transcendentsoftware-jd/JiboExperiments/HEAD/README.md)
+- [Phoenix: phoenix](https://raw.githubusercontent.com/Paskooter/phoenix/HEAD/README.md)
+
 ## 5x1
 
 Website: https://www.5x1.com
