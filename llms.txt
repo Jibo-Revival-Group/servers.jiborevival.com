@@ -1,0 +1,102 @@
+# Jibo server guide
+
+> Compares the community servers that bring Jibo, the social robot, back online: 5x1, OpenJibo and Phoenix. Same facts as the table at https://servers.jiborevival.com
+
+“Leads” marks the server that is clearly ahead on a row; rows without one are a matter of taste. Facts come from each project’s own website, terms and source code, checked on 31 December 2026. Commit dates here are from the day this file was made; the web page loads them live. This guide is kept by Jibo Revival Group volunteers, some of whom may have worked on 5x1, OpenJibo or Phoenix. Something out of date? Tell us in the Jibo Revival Group Discord.
+
+## 5x1
+
+Website: https://www.5x1.com
+
+- Cost (What you pay): Free. Every feature is included, and the hosted service is pledged free forever.
+- Account (Sign-up needed): (Leads) None.
+- Setup (Getting a stock Jibo running): BEep app: Mod Jibo backs him up and puts 5x1 on over USB with one button. About an hour, mostly waiting.
+- Computer for setup (What you set up from): (Leads) Windows, Mac (Apple silicon and Intel) or Linux. Mod Jibo has not been finished from a Mac yet.
+- Backups (Before anything changes): BEep always saves a personal backup of his memories and settings first; a full backup is optional.
+- Faithful to the original Jibo (Original responses and skills): Rewritten server; answers like the original in 9,967 of 10,028 phrases from the original server’s own chitchat test suite (99.4%, tested Dec 12 2026), plus new features.
+- New features (Is adding new things a goal?): (Leads) Yes, a main goal: new skills, themes, games, Agent Mode and more.
+- Where your data lives (People, photos, settings): (Leads) On the robot. Requests are processed by 5x1 to answer them, or on Jibo himself in Local mode.
+- Local processing (Works with no cloud server, on its main setup): Yes. The main setup uses the 5x1 cloud, and turning on Local mode does the work on Jibo himself instead. It is less capable and less accurate than the cloud.
+- Household features (People, photos, messages): Household controlled through BEacon: people and photos, kept on the robot. No household messages.
+- Personal reports (Weather, news, commute, calendar): Per-person reports with weather, news topics, commute and calendar; settings stay on the robot.
+- Away from home (Managing Jibo from elsewhere): BEacon and BEep work on your home network, and Tailscale support lets you reach BEacon from anywhere.
+- AI conversation (Chatting beyond built-in answers): Free hosted Agent Mode (fair-use limit of 50 requests per 30 minutes per robot), or your own provider.
+- Music (Playing songs): (Leads) Music player, your own music library, and Bluetooth speaker mode.
+- Skills and themes store (Adding new things): (Leads) Skills and themes, including ones published by community developers.
+- Update security (How software updates reach Jibo): Signed updates, also checked by checksum.
+- Apps and control panel (Managing Jibo): BEacon in your browser, plus the BEep app (Windows, Mac, Linux, Android, iPhone).
+- Smart home (Home Assistant): Home Assistant on your home network.
+- Languages (What Jibo speaks): (Leads) English, plus Spanish and Romanian speech (he still listens in English).
+- Running your own server (Self-hosting): Possible from the source code, but not documented as an easy path.
+- Developer docs (Building skills and themes): (Leads) Full developer docs at docs.5x1.com: skills, themes, testing and publishing to the store.
+- Help and community (Where to ask): Jibo Revival Group Discord and forum, and jibo.guide.
+- Who runs it (Operator): A volunteer team in the Jibo Revival Group community.
+- Open source (Can you read the code): Yes.
+- Last Git commit (Newest change to the main public code): 30 December 2026
+
+## OpenJibo
+
+Website: https://openjibo.com
+
+- Cost (What you pay): Free to run yourself. A managed cloud is in limited preview with no price set yet.
+- Account (Sign-up needed): None when you run it yourself. The managed cloud is for approved members only.
+- Setup (Getting a stock Jibo running): Server preview needs a Windows or Linux PC, Docker and a terminal. It does not convert robots by itself.
+- Computer for setup (What you set up from): A Windows or Linux x86-64 PC for the server; Linux ARM64 is an experimental build from source.
+- Backups (Before anything changes): Depends on the tools you use to mod your robot.
+- Faithful to the original Jibo (Original responses and skills): Restoring original responses step by step.
+- New features (Is adding new things a goal?): (Leads) Yes, on its roadmap once the original is restored: a smarter brain, helper agents, household tools.
+- Where your data lives (People, photos, settings): (Leads) On your own computer when self-hosted.
+- Local processing (Works with no cloud server, on its main setup): Yes. Self-hosting is the main setup, so your own computer does the work, including speech recognition.
+- Household features (People, photos, messages): Household (loop) sync through its portal; partial.
+- Personal reports (Weather, news, commute, calendar): Partial.
+- Away from home (Managing Jibo from elsewhere): Depends on how you host it.
+- AI conversation (Chatting beyond built-in answers): Bring your own AI provider (for example OpenAI or Ollama).
+- Music (Playing songs): Not listed.
+- Skills and themes store (Adding new things): None yet.
+- Update security (How software updates reach Jibo): Planned.
+- Apps and control panel (Managing Jibo): Web portal for your own server.
+- Smart home (Home Assistant): Home Assistant through its portal.
+- Languages (What Jibo speaks): English.
+- Running your own server (Self-hosting): (Leads) Built for it: a self-hosted preview with a step-by-step guide.
+- Developer docs (Building skills and themes): Docs on GitHub.
+- Help and community (Where to ask): Jibo Revival Group and GitHub.
+- Who runs it (Operator): Open-source project; the managed cloud is run by Transcendent Software LLC.
+- Open source (Can you read the code): Yes.
+- Last Git commit (Newest change to the main public code): 29 December 2026
+
+## Phoenix
+
+Website: https://jibo.io
+
+- Cost (What you pay): Free. Core features are pledged free forever; optional paid extras may come later.
+- Account (Sign-up needed): Free jibo.io account (email and password).
+- Setup (Getting a stock Jibo running): DFU Mod Toolkit flashes the Phoenix image, then you finish with a QR code from the console.
+- Computer for setup (What you set up from): Windows, Linux or Intel Mac; Apple silicon support is experimental.
+- Backups (Before anything changes): The toolkit saves his settings before writing and can back up full partitions.
+- Faithful to the original Jibo (Original responses and skills): (Leads) Reimplements all 4,424 original chitchat and 82 report exchanges, with his original skills.
+- New features (Is adding new things a goal?): Its focus is matching the original Jibo cloud; some extras (AI chat, news briefings) come alongside.
+- Where your data lives (People, photos, settings): On the Phoenix server: recordings, photos and messages. Not sold; deletable from the console.
+- Local processing (Works with no cloud server, on its main setup): No. The main setup uses the hosted jibo.io server. You can run your own instead.
+- Household features (People, photos, messages): (Leads) Full household console: people, photos, personal reports and messages.
+- Personal reports (Weather, news, commute, calendar): Per-person reports linked to each household member’s account.
+- Away from home (Managing Jibo from elsewhere): (Leads) The web console works from anywhere.
+- AI conversation (Chatting beyond built-in answers): Free AI chat built into conversation, or your own provider.
+- Music (Playing songs): Named media through JiboTube.
+- Skills and themes store (Adding new things): Skills and themes; community themes can be published, community skills not yet.
+- Update security (How software updates reach Jibo): (Leads) Signed updates; also refuses versions older than the one installed.
+- Apps and control panel (Managing Jibo): jibo.io web console.
+- Smart home (Home Assistant): Home Assistant integration.
+- Languages (What Jibo speaks): English.
+- Running your own server (Self-hosting): Open source and supported; you can run your own instead of jibo.io.
+- Developer docs (Building skills and themes): (Leads) Full developer hub: templates, cookbook, publishing and review guides.
+- Help and community (Where to ask): Its own Discord with a help-ticket system.
+- Who runs it (Operator): One person, at their own expense, with no uptime guarantee (per its terms).
+- Open source (Can you read the code): Yes.
+- Last Git commit (Newest change to the main public code): 14 November 2026
+
+## More
+
+- [Comparison table](https://servers.jiborevival.com/)
+- [Quiz: which server fits you](https://servers.jiborevival.com/quiz.html)
+- [Setup guides](https://jibo.guide)
+- [Jibo wiki](https://wiki.jiborevival.com)
